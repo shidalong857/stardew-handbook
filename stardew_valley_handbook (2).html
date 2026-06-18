@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>🏡 星露谷物语 Steam版 游玩手册</title>
+<style>
+/* ===== CSS变量 / 像素农场风格 ===== */
+:root {
+  --bg: #fdf6e3;
+  --surface: #f5ecd7;
+  --border: #d4c5a0;
+  --text: #3e3626;
+  --text2: #6b5e3e;
+  --accent: #6b8e3a;
+  --accent2: #c48b3a;
+  --accent3: #4a8bb5;
+  --danger: #c0392b;
+  --gold: #c49b2a;
+  --header-bg: #5c3d2e;
+  --header-text: #f0d9a0;
+  --nav-bg: #3e2b1c;
+  --nav-text: #e8d5b0;
+  --nav-hover: #5a3d2a;
+  --card-shadow: 0 2px 8px rgba(0,0,0,.08);
+  --radius: 8px;
+}
+[data-theme="dark"] {
+  --bg: #1a1510;
+  --surface: #2a2218;
+  --border: #4a3d28;
+  --text: #e0d8c8;
+  --text2: #b0a080;
+  --accent: #7eb440;
+  --accent2: #d49938;
+  --accent3: #5aa0cc;
+  --danger: #e06050;
+  --gold: #e0b840;
+  --header-bg: #2a1a0a;
+  --header-text: #f0d9a0;
+  --nav-bg: #1a0f05;
+  --nav-text: #c8b898;
+  --nav-hover: #3a2510;
+  --card-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent3); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===== 头部 ===== */
+.header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 16px;
+  flex-wrap: wrap;
+  position: -webkit-sticky; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,.3);
+}
+.header .logo { font-size: 1.5em; font-weight: bold; white-space: nowrap; }
+.header .subtitle { font-size: .85em; opacity: .8; }
+.header .spacer { flex: 1; }
+.search-box {
+  display: flex; align-items: center;
+  background: rgba(255,255,255,.12); border-radius: 20px;
+  padding: 4px 4px 4px 14px;
+}
+.search-box input {
+  background: transparent; border: none; outline: none;
+  color: var(--header-text); font-size: .9em; width: 180px;
+}
+.search-box input::placeholder { color: rgba(255,255,255,.5); }
+.search-box button {
+  background: var(--accent); border: none; border-radius: 16px;
+  color: #fff; padding: 6px 14px; cursor: pointer; font-size: .85em;
+}
+.search-box button:hover { filter: brightness(1.1); }
+.theme-toggle {
+  background: rgba(255,255,255,.15); border: none; border-radius: 20px;
+  color: var(--header-text); padding: 6px 12px; cursor: pointer;
+  font-size: .85em; white-space: nowrap;
+}
+.theme-toggle:hover { background: rgba(255,255,255,.25); }
+.hamburger { display: none; background: none; border: none; color: var(--header-text); font-size: 1.5em; cursor: pointer; padding: 4px 8px; }
+
+/* ===== 布局 ===== */
+.container { display: flex; min-height: calc(100vh - 56px); }
+.sidebar {
+  width: 220px; min-width: 220px;
+  background: var(--nav-bg); color: var(--nav-text);
+  padding: 16px 0;
+  overflow-y: auto;
+  transition: transform .3s;
+}
+.sidebar .nav-title {
+  font-size: .8em; text-transform: uppercase; letter-spacing: 1px;
+  padding: 8px 20px; opacity: .6;
+}
+.sidebar nav a {
+  display: block; padding: 10px 20px; color: var(--nav-text);
+  text-decoration: none; font-size: .93em;
+  border-left: 3px solid transparent;
+  transition: all .15s;
+}
+.sidebar nav a:hover, .sidebar nav a.active {
+  background: var(--nav-hover); border-left-color: var(--accent); color: #fff;
+  text-decoration: none;
+}
+.main {
+  flex: 1; padding: 24px; overflow-y: auto;
+  max-width: 900px;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; margin-bottom: 20px;
+  box-shadow: var(--card-shadow);
+}
+.card h2 {
+  font-size: 1.3em; margin-bottom: 12px;
+  padding-bottom: 8px; border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+}
+.card h3 { font-size: 1.1em; margin: 16px 0 8px; color: var(--accent2); }
+.card h4 { font-size: 1em; margin: 12px 0 6px; color: var(--text); }
+
+/* ===== 表格 ===== */
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .88em; }
+th, td { padding: 8px 10px; border: 1px solid var(--border); text-align: left; }
+th { background: var(--accent); color: #fff; font-weight: bold; }
+tr:nth-child(even) { background: rgba(0,0,0,.03); }
+[data-theme="dark"] tr:nth-child(even) { background: rgba(255,255,255,.03); }
+
+/* ===== 标签 ===== */
+.tag {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: .78em; font-weight: bold; margin: 1px;
+}
+.tag-spring { background: #f0b8d0; color: #8b2252; }
+.tag-summer { background: #f0d060; color: #8b6914; }
+.tag-fall { background: #e0a060; color: #6b3010; }
+.tag-winter { background: #b0d8f0; color: #1a5070; }
+.tag-steam { background: #1a3a5c; color: #8cc8f0; }
+.tag-tip { background: #90d890; color: #1a501a; }
+.tag-warn { background: #f0a0a0; color: #801a1a; }
+
+/* ===== 提示框 ===== */
+.tip-box {
+  background: #e8f5e0; border-left: 4px solid var(--accent);
+  padding: 10px 14px; margin: 12px 0; border-radius: 0 var(--radius) var(--radius) 0;
+}
+[data-theme="dark"] .tip-box { background: #1a3018; }
+.warn-box {
+  background: #fde8e8; border-left: 4px solid var(--danger);
+  padding: 10px 14px; margin: 12px 0; border-radius: 0 var(--radius) var(--radius) 0;
+}
+[data-theme="dark"] .warn-box { background: #301818; }
+
+/* ===== 进度条 (技能) ===== */
+.progress-wrap { margin: 6px 0; }
+.progress-label { display: flex; justify-content: space-between; font-size: .85em; margin-bottom: 2px; }
+.progress-bar {
+  height: 16px; border-radius: 8px; background: var(--border); overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 8px; transition: width .5s;
+}
+.pf-farm { background: #8bc34a; }
+.pf-mine { background: #ff9800; }
+.pf-forage { background: #4caf50; }
+.pf-fish { background: #03a9f4; }
+.pf-combat { background: #f44336; }
+
+/* ===== 职业卡片 ===== */
+.profession-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.prof-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 12px;
+}
+.prof-card .prof-name { font-weight: bold; color: var(--accent2); }
+.prof-card .prof-desc { font-size: .85em; color: var(--text2); margin-top: 4px; }
+
+/* ===== 生日日历 ===== */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px;
+}
+.cal-day {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 12px; border-radius: 6px;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.cal-day .day-num {
+  font-weight: bold; font-size: 1.15em; min-width: 34px; text-align: center;
+}
+.cal-day .npc-info { font-size: .88em; }
+.cal-day .npc-gift { font-size: .76em; color: var(--text2); }
+.cal-month-title {
+  font-size: 1em; margin: 14px 0 6px; padding: 6px 12px;
+  border-radius: 6px; color: #fff; display: inline-block;
+}
+.cmt-spring { background: #d4859e; }
+.cmt-summer { background: #d4a830; }
+.cmt-fall { background: #c07830; }
+.cmt-winter { background: #5888b0; }
+
+/* ===== 日程指南 ===== */
+.guide-month { margin-bottom: 20px; }
+.guide-month-title {
+  padding: 8px 14px; border-radius: var(--radius); color: #fff;
+  font-size: 1.1em; margin-bottom: 8px;
+}
+.gmt-spring { background: #e897b0; }
+.gmt-summer { background: #e0b830; }
+.gmt-fall { background: #d08840; }
+.gmt-winter { background: #6098c0; }
+.guide-day {
+  display: flex; gap: 10px; padding: 7px 12px;
+  border-bottom: 1px dotted var(--border); font-size: .86em;
+  align-items: baseline;
+}
+.guide-day .gd-date {
+  font-weight: bold; min-width: 46px; color: var(--accent2); flex-shrink: 0;
+}
+.guide-day .gd-event {
+  min-width: 70px; color: var(--accent3); font-weight: bold; flex-shrink: 0;
+  font-size: .85em;
+}
+.guide-day .gd-todo { flex: 1; }
+.guide-day .gd-star { color: var(--gold); }
+
+/* ===== 搜索高亮 ===== */
+.highlight { background: #ffeb3b; padding: 0 2px; border-radius: 2px; }
+[data-theme="dark"] .highlight { background: #5a4a00; color: #fff; }
+.no-result { text-align: center; padding: 40px; color: var(--text2); }
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .container { flex-direction: column; }
+  .sidebar {
+    position: fixed; top: 56px; left: 0; bottom: 0; z-index: 99;
+    transform: translateX(-100%);
+    width: 260px;
+  }
+  .sidebar.open { transform: translateX(0); box-shadow: 4px 0 20px rgba(0,0,0,.4); }
+  .hamburger { display: block; }
+  .header .subtitle { display: none; }
+  .search-box input { width: 120px; }
+  .main { padding: 16px; }
+  .profession-grid { grid-template-columns: 1fr; }
+  table { font-size: .78em; }
+  th, td { padding: 6px 8px; }
+}
+@media (max-width: 480px) {
+  .header { padding: 8px 12px; }
+  .header .logo { font-size: 1.2em; }
+  .search-box input { width: 80px; font-size: .8em; }
+  .search-box button { padding: 4px 10px; font-size: .8em; }
+  .card { padding: 14px; }
+  .card h2 { font-size: 1.15em; }
+}
+
+/* ===== 动画 ===== */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.section { animation: fadeIn .4s ease; }
+</style>
+</head>
+<body>
+
+<!-- ===== 头部 ===== -->
+<header class="header">
+  <button class="hamburger" onclick="toggleSidebar()" aria-label="菜单">☰</button>
+  <span class="logo">🏡 星露谷物语 游玩手册</span>
+  <span class="subtitle">Steam版 v1.6</span>
+  <span class="spacer"></span>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="搜索攻略..." oninput="doSearch()">
+    <button onclick="doSearch()">🔍</button>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 夜间</button>
+</header>
+
+<div class="container">
+  <!-- ===== 侧边栏导航 ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="nav-title">📖 攻略目录</div>
+    <nav>
+      <a href="#overview" class="active" onclick="navigate('overview')">📋 游戏概况</a>
+      <a href="#getting-started" onclick="navigate('getting-started')">🌱 新手指南</a>
+      <a href="#seasons" onclick="navigate('seasons')">📅 季节日历</a>
+      <a href="#birthdays" onclick="navigate('birthdays')">🎂 NPC生日</a>
+      <a href="#daily-guide" onclick="navigate('daily-guide')">📆 日程指南</a>
+      <a href="#crops" onclick="navigate('crops')">🌽 作物大全</a>
+      <a href="#skills" onclick="navigate('skills')">⭐ 技能职业</a>
+      <a href="#fishing" onclick="navigate('fishing')">🎣 钓鱼攻略</a>
+      <a href="#mining" onclick="navigate('mining')">⛏️ 采矿战斗</a>
+      <a href="#villagers" onclick="navigate('villagers')">💬 村民关系</a>
+      <a href="#money" onclick="navigate('money')">💰 赚钱秘籍</a>
+      <a href="#steam" onclick="navigate('steam')">🎮 Steam特性</a>
+    </nav>
+  </aside>
+
+  <!-- ===== 主内容区 ===== -->
+  <main class="main" id="mainContent">
+
+    <!-- 游戏概况 -->
+    <section class="section" id="sec-overview">
+      <div class="card">
+        <h2>📋 星露谷物语 — 游戏概况</h2>
+        <p><strong>Stardew Valley</strong> 是由 <span class="tag tag-tip">ConcernedApe</span> (Eric Barone) 独立开发的开放式乡村生活角色扮演游戏。</p>
+        <br>
+        <p>你继承了爷爷在<strong>星露谷</strong>的旧农场，从一把旧工具和几枚硬币开始，把杂草丛生的荒地变成繁荣的家园。你可以：</p>
+        <ul style="margin: 8px 0 8px 24px;">
+          <li>🌾 种植作物、饲养动物、建造农场设施</li>
+          <li>⛏️ 深入矿井探险，收集矿石和宝藏</li>
+          <li>🎣 在河流、湖泊和海洋中钓鱼</li>
+          <li>💬 与鹈鹕镇30多位居民交朋友、恋爱、结婚</li>
+          <li>🍳 烹饪美食、打造物品、完成收集包</li>
+          <li>🎉 参加节日活动，体验小镇生活</li>
+        </ul>
+        <br>
+        <table>
+          <tr><th>项目</th><th>详情</th></tr>
+          <tr><td>开发者</td><td>ConcernedApe (Eric Barone)</td></tr>
+          <tr><td>Steam发售日</td><td>2016年2月27日</td></tr>
+          <tr><td>当前版本</td><td><span class="tag tag-steam">v1.6.15</span> (2024年12月20日更新)</td></tr>
+          <tr><td>平台</td><td>Steam / GOG / WeGame / Switch / PS4 / Xbox / iOS / Android</td></tr>
+          <tr><td>支持语言</td><td>简体中文、英语、日语、韩语等13种语言</td></tr>
+          <tr><td>游戏模式</td><td>单人 / 在线合作 (最多8人)</td></tr>
+          <tr><td>Steam评价</td><td>好评如潮 (98%+ 好评)</td></tr>
+        </table>
+        <br>
+        <div class="tip-box">
+          <strong>💡 Steam版优势：</strong> 支持Steam云存档、成就系统、创意工坊(Mod)、远程同乐、Steam Deck完美兼容。
+        </div>
+      </div>
+    </section>
+
+    <!-- 新手指南 -->
+    <section class="section" id="sec-getting-started" style="display:none">
+      <div class="card">
+        <h2>🌱 新手指南 — 第一天做什么</h2>
+        <h3>🎮 基础操作 (PC键鼠)</h3>
+        <table>
+          <tr><th>操作</th><th>按键</th></tr>
+          <tr><td>移动</td><td>W A S D</td></tr>
+          <tr><td>使用工具 / 互动</td><td>鼠标左键 / C键</td></tr>
+          <tr><td>打开菜单</td><td>Esc / E</td></tr>
+          <tr><td>打开背包</td><td>Esc → 背包标签 / I</td></tr>
+          <tr><td>打开任务日志</td><td>F</td></tr>
+          <tr><td>打开制作菜单</td><td>E (打开背包后点制作标签)</td></tr>
+          <tr><td>切换道具栏</td><td>鼠标滚轮 / 数字键1-9</td></tr>
+        </table>
+
+        <h3>📋 第一天行动清单</h3>
+        <ol style="margin-left: 24px;">
+          <li><strong>清理农场垃圾</strong>：用镰刀割草、用斧头砍树枝、用镐敲石头</li>
+          <li><strong>种植防风草种子</strong>：用锄头翻地 → 播种 → 用水壶浇水（共15个）</li>
+          <li><strong>做任务</strong>：去镇上见所有人（共28人，慢慢来）</li>
+          <li><strong>采集野生物品</strong>：地上的野花、野葱、贝壳等可卖钱</li>
+          <li><strong>存钱</strong>：攒够300金币后去<strong>皮埃尔杂货店</strong>买更多种子</li>
+        </ol>
+
+        <h3>❤️ 生命值与⚡能量值</h3>
+        <p><strong>生命值</strong>：被怪物攻击会减少，降到0则昏迷。吃东西或在诊所治疗可恢复。</p>
+        <p><strong>能量值</strong>：使用工具会消耗能量，用完会进入"疲惫"状态（移速减半）。</p>
+        <div class="tip-box">
+          <strong>💡 恢复能量小贴士：</strong>
+          <ul style="margin-left: 16px;">
+            <li>吃采集的野果、野葱、野山葵</li>
+            <li>去澡堂泡温泉（夏季解锁后免费恢复）</li>
+            <li>睡觉（凌晨2:00前必须上床，否则昏倒扣钱）</li>
+            <li>制作<strong>工作小食</strong>（采集1级解锁，橡子+枫树种子+松果）</li>
+          </ul>
+        </div>
+
+        <div class="warn-box">
+          <strong>⚠️ 注意：</strong> 凌晨2:00还不睡觉会被强制送回家并扣10%金币（最多1000金）。不要贪活！
+        </div>
+      </div>
+    </section>
+
+    <!-- 季节日历 -->
+    <section class="section" id="sec-seasons" style="display:none">
+      <div class="card">
+        <h2>📅 季节日历与节日</h2>
+        <p>星露谷一年有<strong>4个季节</strong>，每个季节<strong>28天</strong>。季节转换时，当季作物会枯萎，记得提前收割！</p>
+
+        <h3><span class="tag tag-spring">春</span> 春季 (1-28日)</h3>
+        <p>新手起步季，万物复苏，雨水较多。重点：种防风草、土豆、花椰菜。</p>
+        <table>
+          <tr><th>节日</th><th>日期</th><th>亮点</th></tr>
+          <tr><td>🥚 复活节</td><td>13日</td><td>找彩蛋比赛，赢草帽</td></tr>
+          <tr><td>💃 花舞节</td><td>24日</td><td>邀请单身NPC跳舞，好感+1❤</td></tr>
+        </table>
+
+        <h3><span class="tag tag-summer">夏</span> 夏季 (1-28日)</h3>
+        <p>作物最赚钱的季节！蓝莓、甜瓜、杨桃是摇钱树。注意雷暴天气。</p>
+        <table>
+          <tr><th>节日</th><th>日期</th><th>亮点</th></tr>
+          <tr><td>🍲 夏威夷宴会</td><td>11日</td><td>往汤里加食材，影响全镇好感</td></tr>
+          <tr><td>🐟 鳟鱼大赛</td><td>20-21日</td><td>钓鱼比赛赢奖品</td></tr>
+          <tr><td>🌙 月光水母舞</td><td>28日</td><td>观赏发光水母，浪漫收尾</td></tr>
+        </table>
+
+        <h3><span class="tag tag-fall">秋</span> 秋季 (1-28日)</h3>
+        <p>丰收季节，蔓越莓、南瓜是主打。采集物丰富（黑莓、榛子）。</p>
+        <table>
+          <tr><th>节日</th><th>日期</th><th>亮点</th></tr>
+          <tr><td>🎪 星露谷展览会</td><td>16日</td><td>展示农产品，赢星币换星之果实</td></tr>
+          <tr><td>👻 万灵节</td><td>27日</td><td>迷宫探险，赢金南瓜</td></tr>
+        </table>
+
+        <h3><span class="tag tag-winter">冬</span> 冬季 (1-28日)</h3>
+        <p>户外不能种植（除冬季野生种子）。适合采矿、钓鱼、升级工具、经营动物。</p>
+        <table>
+          <tr><th>节日</th><th>日期</th><th>亮点</th></tr>
+          <tr><td>🎣 冰雪节</td><td>8日</td><td>冰雕钓鱼比赛</td></tr>
+          <tr><td>🎄 冬日星盛宴</td><td>25日</td><td>秘密圣诞老人交换礼物</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- NPC生日日历 -->
+    <section class="section" id="sec-birthdays" style="display:none">
+      <div class="card">
+        <h2>🎂 NPC生日日历</h2>
+        <p>生日送礼效果是平时的<strong>8倍</strong>！一定要记好。按季节排列，附推荐礼物。</p>
+
+        <h4 class="cal-month-title cmt-spring">🌸 春季</h4>
+        <div class="calendar-grid">
+          <div class="cal-day"><span class="day-num">04</span><span class="npc-info">👨 肯特 Kent<br><span class="npc-gift">🎁 烤榛子、五彩碎片</span></span></div>
+          <div class="cal-day"><span class="day-num">07</span><span class="npc-info">👔 刘易斯 Lewis<br><span class="npc-gift">🎁 秋日恩赐、辣椒</span></span></div>
+          <div class="cal-day"><span class="day-num">10</span><span class="npc-info">👦 文森特 Vincent<br><span class="npc-gift">🎁 葡萄、蔓越莓糖果</span></span></div>
+          <div class="cal-day"><span class="day-num">14</span><span class="npc-info">👩 海莉 Haley<br><span class="npc-gift">🎁 椰子、向日葵</span></span></div>
+          <div class="cal-day"><span class="day-num">18</span><span class="npc-info">👩 潘姆 Pam<br><span class="npc-gift">🎁 防风草、啤酒</span></span></div>
+          <div class="cal-day"><span class="day-num">20</span><span class="npc-info">👨 谢恩 Shane<br><span class="npc-gift">🎁 啤酒、辣椒</span></span></div>
+          <div class="cal-day"><span class="day-num">26</span><span class="npc-info">👨 皮埃尔 Pierre<br><span class="npc-gift">🎁 炸鱿鱼</span></span></div>
+          <div class="cal-day"><span class="day-num">27</span><span class="npc-info">👩 艾米丽 Emily<br><span class="npc-gift">🎁 紫水晶、绿宝石、羊毛</span></span></div>
+        </div>
+
+        <h4 class="cal-month-title cmt-summer">☀️ 夏季</h4>
+        <div class="calendar-grid">
+          <div class="cal-day"><span class="day-num">04</span><span class="npc-info">👧 贾斯 Jas<br><span class="npc-gift">🎁 粉红蛋糕、玫瑰仙子</span></span></div>
+          <div class="cal-day"><span class="day-num">08</span><span class="npc-info">👨‍🍳 格斯 Gus<br><span class="npc-gift">🎁 鱼肉卷、钻石</span></span></div>
+          <div class="cal-day"><span class="day-num">10</span><span class="npc-info">👩‍🔬 玛鲁 Maru<br><span class="npc-gift">🎁 电池、草莓、钻石</span></span></div>
+          <div class="cal-day"><span class="day-num">13</span><span class="npc-info">🏈 亚历克斯 Alex<br><span class="npc-gift">🎁 完美早餐、鲑鱼晚餐</span></span></div>
+          <div class="cal-day"><span class="day-num">17</span><span class="npc-info">🎸 山姆 Sam<br><span class="npc-gift">🎁 仙人掌果子、披萨、枫糖棒</span></span></div>
+          <div class="cal-day"><span class="day-num">19</span><span class="npc-info">🔬 德米特里厄斯<br><span class="npc-gift">🎁 草莓、冰淇淋</span></span></div>
+          <div class="cal-day"><span class="day-num">22</span><span class="npc-info">🧔 矮人 Dwarf<br><span class="npc-gift">🎁 紫水晶、绿宝石、翡翠</span></span></div>
+          <div class="cal-day"><span class="day-num">24</span><span class="npc-info">🎣 威利 Willy<br><span class="npc-gift">🎁 鲶鱼、南瓜、钻石</span></span></div>
+          <div class="cal-day"><span class="day-num">26</span><span class="npc-info">🐒 雷欧 Leo<br><span class="npc-gift">🎁 鸭毛、芒果、鹦鹉蛋</span></span></div>
+        </div>
+
+        <h4 class="cal-month-title cmt-fall">🍂 秋季</h4>
+        <div class="calendar-grid">
+          <div class="cal-day"><span class="day-num">02</span><span class="npc-info">📚 潘妮 Penny<br><span class="npc-gift">🎁 绿宝石、虞美人、甜瓜</span></span></div>
+          <div class="cal-day"><span class="day-num">05</span><span class="npc-info">📝 艾利欧特 Elliott<br><span class="npc-gift">🎁 蟹黄糕、鸭毛、石榴</span></span></div>
+          <div class="cal-day"><span class="day-num">11</span><span class="npc-info">👩 乔迪 Jodi<br><span class="npc-gift">🎁 巧克力蛋糕、钻石、薄煎饼</span></span></div>
+          <div class="cal-day"><span class="day-num">13</span><span class="npc-info">💜 阿比盖尔 Abigail<br><span class="npc-gift">🎁 紫水晶、南瓜、黑莓脆皮饼</span></span></div>
+          <div class="cal-day"><span class="day-num">15</span><span class="npc-info">🏜️ 桑迪 Sandy<br><span class="npc-gift">🎁 黄水仙、番红花、甜豌豆</span></span></div>
+          <div class="cal-day"><span class="day-num">18</span><span class="npc-info">🐄 玛妮 Marnie<br><span class="npc-gift">🎁 钻石、粉红蛋糕、南瓜派</span></span></div>
+          <div class="cal-day"><span class="day-num">21</span><span class="npc-info">🔨 罗宾 Robin<br><span class="npc-gift">🎁 山羊奶酪、桃子、意大利面</span></span></div>
+          <div class="cal-day"><span class="day-num">24</span><span class="npc-info">👴 乔治 George<br><span class="npc-gift">🎁 韭葱、炒蘑菇</span></span></div>
+        </div>
+
+        <h4 class="cal-month-title cmt-winter">❄️ 冬季</h4>
+        <div class="calendar-grid">
+          <div class="cal-day"><span class="day-num">01</span><span class="npc-info">👾 科罗布斯 Krobus<br><span class="npc-gift">🎁 虚空蛋、野山葵、钻石</span></span></div>
+          <div class="cal-day"><span class="day-num">03</span><span class="npc-info">🏕️ 莱纳斯 Linus<br><span class="npc-gift">🎁 椰子、仙人掌果子、山药</span></span></div>
+          <div class="cal-day"><span class="day-num">07</span><span class="npc-info">👩 卡洛琳 Caroline<br><span class="npc-gift">🎁 夏季亮片、鱼肉卷</span></span></div>
+          <div class="cal-day"><span class="day-num">10</span><span class="npc-info">💻 塞巴斯蒂安<br><span class="npc-gift">🎁 虚空蛋、生鱼片、南瓜汤</span></span></div>
+          <div class="cal-day"><span class="day-num">14</span><span class="npc-info">🏥 哈维 Harvey<br><span class="npc-gift">🎁 咖啡、泡菜、松露油</span></span></div>
+          <div class="cal-day"><span class="day-num">17</span><span class="npc-info">🧙 法师 Wizard<br><span class="npc-gift">🎁 虚空精华、太阳精华、紫色蘑菇</span></span></div>
+          <div class="cal-day"><span class="day-num">20</span><span class="npc-info">👵 艾芙琳 Evelyn<br><span class="npc-gift">🎁 甜菜、郁金香、玫瑰仙子</span></span></div>
+          <div class="cal-day"><span class="day-num">23</span><span class="npc-info">🎨 莉亚 Leah<br><span class="npc-gift">🎁 沙拉、山羊奶酪、松露</span></span></div>
+          <div class="cal-day"><span class="day-num">26</span><span class="npc-info">⚒️ 克林特 Clint<br><span class="npc-gift">🎁 紫水晶、绿宝石、金锭</span></span></div>
+        </div>
+
+        <div class="tip-box" style="margin-top:16px">
+          <strong>💡 生日送礼Tips：</strong>
+          <ul style="margin-left:16px">
+            <li>生日送<strong>最爱</strong>礼物 = 平时×8倍好感（约640好感值）</li>
+            <li>送<strong>铱星品质</strong>礼物再×1.5倍</li>
+            <li>五彩碎片和兔子的脚是大多数人的最爱（少数例外）</li>
+            <li>记得提前准备礼物！杂货店和旅行商人可能有货</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 日程指南 -->
+    <section class="section" id="sec-daily-guide" style="display:none">
+      <div class="card">
+        <h2>📆 四季日程指南 — 每天做什么</h2>
+        <p>以下为<strong>新手推荐日程</strong>，⭐标记为最高优先事项。熟悉后可自由调整。</p>
+
+        <div class="guide-month">
+          <div class="guide-month-title gmt-spring">🌸 春季 — 开荒起步</div>
+          <div class="guide-day"><span class="gd-date">1日</span><span class="gd-star">⭐</span><span class="gd-todo">清理农场垃圾，种15个防风草，去镇上认识所有人</span></div>
+          <div class="guide-day"><span class="gd-date">2日</span><span class="gd-event">🎣威利来信</span><span class="gd-todo">去海滩领竹鱼竿，下午钓鱼赚钱</span></div>
+          <div class="guide-day"><span class="gd-date">3日</span><span class="gd-event">☔固定雨天</span><span class="gd-todo">去河边钓鲶鱼（雨天限定，高价值），不用浇水</span></div>
+          <div class="guide-day"><span class="gd-date">4日</span><span class="gd-star">🎂肯特生日</span><span class="gd-todo">浇水+钓鱼，翻地准备第二批作物</span></div>
+          <div class="guide-day"><span class="gd-date">5日</span><span class="gd-event">🚌社区中心解锁</span><span class="gd-star">⭐</span><span class="gd-todo">去镇上触发社区中心剧情，开始收集包</span></div>
+          <div class="guide-day"><span class="gd-date">6日</span><span class="gd-todo">浇水+钓鱼+采矿（至少下到5层）</span></div>
+          <div class="guide-day"><span class="gd-date">7日</span><span class="gd-star">🎂刘易斯生日</span><span class="gd-todo">送刘易斯礼物，继续采矿（冲铜矿做洒水器）</span></div>
+          <div class="guide-day"><span class="gd-date">8日</span><span class="gd-todo">收防风草，补种土豆或甘蓝菜</span></div>
+          <div class="guide-day"><span class="gd-date">9日</span><span class="gd-todo">浇水钓鱼，攒钱买24格背包(2000g)</span></div>
+          <div class="guide-day"><span class="gd-date">10日</span><span class="gd-star">🎂文森特生日</span><span class="gd-todo">送葡萄给文森特，继续采矿攒铜锭</span></div>
+          <div class="guide-day"><span class="gd-date">11日</span><span class="gd-todo">日常农活+钓鱼，皮埃尔关门注意</span></div>
+          <div class="guide-day"><span class="gd-date">12日</span><span class="gd-todo">收花椰菜(若11日种)，挖矿冲40层</span></div>
+          <div class="guide-day"><span class="gd-date">13日</span><span class="gd-star">🥚复活节</span><span class="gd-star">⭐</span><span class="gd-todo">参加复活节活动，<strong>务必买草莓种子！</strong>越多越好</span></div>
+          <div class="guide-day"><span class="gd-date">14日</span><span class="gd-star">🎂海莉生日</span><span class="gd-star">⭐</span><span class="gd-todo">种下昨天买的草莓种子（晚上回去种也来得及）</span></div>
+          <div class="guide-day"><span class="gd-date">15日</span><span class="gd-event">🫐树莓季开始</span><span class="gd-todo">野外灌木结树莓，持续4天，疯狂采集卖掉</span></div>
+          <div class="guide-day"><span class="gd-date">16日</span><span class="gd-todo">采集树莓+继续采矿，争取做出优质洒水器</span></div>
+          <div class="guide-day"><span class="gd-date">17日</span><span class="gd-todo">树莓日，冲矿80层（金矿层）</span></div>
+          <div class="guide-day"><span class="gd-date">18日</span><span class="gd-star">🎂潘姆生日</span><span class="gd-todo">最后一天树莓，送潘姆防风草</span></div>
+          <div class="guide-day"><span class="gd-date">19日</span><span class="gd-todo">收草莓(第5天收第一批)，补种夏季作物种子准备</span></div>
+          <div class="guide-day"><span class="gd-date">20日</span><span class="gd-star">🎂谢恩生日</span><span class="gd-todo">送谢恩啤酒，日常农活</span></div>
+          <div class="guide-day"><span class="gd-date">21日</span><span class="gd-todo">钓鱼赚钱，为夏季大面积种植攒钱</span></div>
+          <div class="guide-day"><span class="gd-date">22日</span><span class="gd-todo">采矿/钓鱼，继续攒钱</span></div>
+          <div class="guide-day"><span class="gd-date">23日</span><span class="gd-star">⭐</span><span class="gd-todo"><strong>清仓！</strong>卖掉所有春季作物，明天季节转换作物会枯萎</span></div>
+          <div class="guide-day"><span class="gd-date">24日</span><span class="gd-star">💃花舞节</span><span class="gd-todo">参加花舞节，邀请好感最高的单身NPC跳舞</span></div>
+          <div class="guide-day"><span class="gd-date">25日</span><span class="gd-todo">清理枯萎作物，翻地准备夏季</span></div>
+          <div class="guide-day"><span class="gd-date">26日</span><span class="gd-star">🎂皮埃尔生日</span><span class="gd-todo">送皮埃尔礼物，继续翻地</span></div>
+          <div class="guide-day"><span class="gd-date">27日</span><span class="gd-star">🎂艾米丽生日</span><span class="gd-todo">送艾米丽紫水晶，翻好所有地</span></div>
+          <div class="guide-day"><span class="gd-date">28日</span><span class="gd-star">⭐</span><span class="gd-todo">春季最后一天！检查是否有遗漏作物，准备好夏季种子和金币</span></div>
+        </div>
+
+        <div class="guide-month">
+          <div class="guide-month-title gmt-summer">☀️ 夏季 — 财富爆发</div>
+          <div class="guide-day"><span class="gd-date">1日</span><span class="gd-star">⭐</span><span class="gd-todo"><strong>种蓝莓！</strong>去皮埃尔买够蓝莓种子，全部种下。杂草树枝重新生成，清理</span></div>
+          <div class="guide-day"><span class="gd-date">2日</span><span class="gd-todo">浇水、钓鱼、采矿</span></div>
+          <div class="guide-day"><span class="gd-date">3日</span><span class="gd-event">🚂温泉解锁</span><span class="gd-star">⭐</span><span class="gd-todo">地震后去深山，温泉开放！免费恢复能量</span></div>
+          <div class="guide-day"><span class="gd-date">4日</span><span class="gd-star">🎂贾斯生日</span><span class="gd-todo">送贾斯粉红蛋糕（或玫瑰仙子花），日常农活</span></div>
+          <div class="guide-day"><span class="gd-date">5日</span><span class="gd-todo">采矿冲80-90层，获取金矿</span></div>
+          <div class="guide-day"><span class="gd-date">6日</span><span class="gd-todo">钓鱼或继续采矿</span></div>
+          <div class="guide-day"><span class="gd-date">7日</span><span class="gd-todo">日常农活，注意蓝莓快收获了（13天成熟）</span></div>
+          <div class="guide-day"><span class="gd-date">8日</span><span class="gd-star">🎂格斯生日</span><span class="gd-todo">送格斯钻石或鱼肉卷</span></div>
+          <div class="guide-day"><span class="gd-date">9日</span><span class="gd-todo">钓鱼/采矿</span></div>
+          <div class="guide-day"><span class="gd-date">10日</span><span class="gd-star">🎂玛鲁生日</span><span class="gd-todo">送玛鲁电池或草莓</span></div>
+          <div class="guide-day"><span class="gd-date">11日</span><span class="gd-star">🍲夏威夷宴会</span><span class="gd-todo">参加宴会，带好食材放进汤里（金/铱星食材最好）</span></div>
+          <div class="guide-day"><span class="gd-date">12日</span><span class="gd-event">☔雷暴常见</span><span class="gd-todo">雷雨天上山采蝙蝠菇，做避雷针（采集6级）</span></div>
+          <div class="guide-day"><span class="gd-date">13日</span><span class="gd-star">🎂亚历克斯生日</span><span class="gd-todo">送亚历克斯完美早餐，蓝莓开始收获！日入几千</span></div>
+          <div class="guide-day"><span class="gd-date">14日</span><span class="gd-star">⭐</span><span class="gd-todo">蓝莓持续收获，攒钱升级房屋/建鸡舍</span></div>
+          <div class="guide-day"><span class="gd-date">15日</span><span class="gd-todo">收获日+继续攒钱</span></div>
+          <div class="guide-day"><span class="gd-date">16日</span><span class="gd-star">⭐</span><span class="gd-todo">建<strong>小桶(Keg)</strong>（耕种8级解锁），开始酿酒</span></div>
+          <div class="guide-day"><span class="gd-date">17日</span><span class="gd-star">🎂山姆生日</span><span class="gd-todo">送山姆披萨或仙人掌果子，升级鸡舍</span></div>
+          <div class="guide-day"><span class="gd-date">18日</span><span class="gd-todo">日常农活</span></div>
+          <div class="guide-day"><span class="gd-date">19日</span><span class="gd-star">🎂德米生日</span><span class="gd-todo">送德米特里厄斯草莓</span></div>
+          <div class="guide-day"><span class="gd-date">20日</span><span class="gd-event">🐟鳟鱼大赛</span><span class="gd-todo">参加鳟鱼大赛(20-21日)</span></div>
+          <div class="guide-day"><span class="gd-date">21日</span><span class="gd-todo">鳟鱼大赛第二天</span></div>
+          <div class="guide-day"><span class="gd-date">22日</span><span class="gd-star">🎂矮人生日</span><span class="gd-todo">送矮人紫水晶/绿宝石</span></div>
+          <div class="guide-day"><span class="gd-date">23日</span><span class="gd-todo">日常，注意准备秋季</span></div>
+          <div class="guide-day"><span class="gd-date">24日</span><span class="gd-star">🎂威利生日</span><span class="gd-todo">送威利鲶鱼或钻石</span></div>
+          <div class="guide-day"><span class="gd-date">25日</span><span class="gd-star">⭐</span><span class="gd-todo">卖掉夏季作物存货（除酿酒原料），清仓准备秋季</span></div>
+          <div class="guide-day"><span class="gd-date">26日</span><span class="gd-star">🎂雷欧生日</span><span class="gd-todo">送雷欧鸭毛或芒果</span></div>
+          <div class="guide-day"><span class="gd-date">27日</span><span class="gd-todo">清理枯萎作物，翻地备秋季</span></div>
+          <div class="guide-day"><span class="gd-date">28日</span><span class="gd-star">🌙月光水母舞</span><span class="gd-star">⭐</span><span class="gd-todo">参加月光水母舞，准备好秋季种子（<strong>蔓越莓！</strong>）和资金</span></div>
+        </div>
+
+        <div class="guide-month">
+          <div class="guide-month-title gmt-fall">🍂 秋季 — 丰收季节</div>
+          <div class="guide-day"><span class="gd-date">1日</span><span class="gd-star">⭐</span><span class="gd-todo"><strong>种蔓越莓！</strong>去杂货店买够蔓越莓种子全部种下。清理新刷的杂物</span></div>
+          <div class="guide-day"><span class="gd-date">2日</span><span class="gd-star">🎂潘妮生日</span><span class="gd-todo">送潘妮绿宝石或虞美人</span></div>
+          <div class="guide-day"><span class="gd-date">3日</span><span class="gd-todo">日常农活，采矿或钓鱼</span></div>
+          <div class="guide-day"><span class="gd-date">4日</span><span class="gd-todo">继续日常</span></div>
+          <div class="guide-day"><span class="gd-date">5日</span><span class="gd-star">🎂艾利欧特生日</span><span class="gd-todo">送艾利欧特蟹黄糕或石榴</span></div>
+          <div class="guide-day"><span class="gd-date">6日</span><span class="gd-todo">采矿，修理巴士站收集包（解锁沙漠）</span></div>
+          <div class="guide-day"><span class="gd-date">7日</span><span class="gd-star">⭐</span><span class="gd-todo">蔓越莓可能开始收获！持续收获作物，每天都有收入</span></div>
+          <div class="guide-day"><span class="gd-date">8日</span><span class="gd-event">🫐黑莓季</span><span class="gd-todo">野外灌木结黑莓(8-11日)，疯狂采集</span></div>
+          <div class="guide-day"><span class="gd-date">9日</span><span class="gd-todo">采集黑莓，继续日常</span></div>
+          <div class="guide-day"><span class="gd-date">10日</span><span class="gd-todo">黑莓日，日常</span></div>
+          <div class="guide-day"><span class="gd-date">11日</span><span class="gd-star">🎂乔迪生日</span><span class="gd-todo">送乔迪巧克力蛋糕</span></div>
+          <div class="guide-day"><span class="gd-date">12日</span><span class="gd-todo">日常农活，如果有温室开始种上古水果</span></div>
+          <div class="guide-day"><span class="gd-date">13日</span><span class="gd-star">🎂阿比盖尔生日</span><span class="gd-todo">送阿比盖尔紫水晶</span></div>
+          <div class="guide-day"><span class="gd-date">14日</span><span class="gd-todo">日常农活</span></div>
+          <div class="guide-day"><span class="gd-date">15日</span><span class="gd-star">🎂桑迪生日</span><span class="gd-todo">去沙漠送桑迪花（黄水仙等）顺便买杨桃种子</span></div>
+          <div class="guide-day"><span class="gd-date">16日</span><span class="gd-star">🎪星露谷展览会</span><span class="gd-star">⭐</span><span class="gd-todo">带9个高品质农产品参展，赢得星币换<strong>星之果实</strong></span></div>
+          <div class="guide-day"><span class="gd-date">17日</span><span class="gd-todo">日常，继续酿酒</span></div>
+          <div class="guide-day"><span class="gd-date">18日</span><span class="gd-star">🎂玛妮生日</span><span class="gd-todo">送玛妮钻石或粉红蛋糕</span></div>
+          <div class="guide-day"><span class="gd-date">19日</span><span class="gd-todo">日常</span></div>
+          <div class="guide-day"><span class="gd-date">20日</span><span class="gd-todo">日常，注意蔓越莓持续收获</span></div>
+          <div class="guide-day"><span class="gd-date">21日</span><span class="gd-star">🎂罗宾生日</span><span class="gd-todo">送罗宾山羊奶酪或桃子</span></div>
+          <div class="guide-day"><span class="gd-date">22日</span><span class="gd-todo">日常</span></div>
+          <div class="guide-day"><span class="gd-date">23日</span><span class="gd-todo">日常</span></div>
+          <div class="guide-day"><span class="gd-date">24日</span><span class="gd-star">🎂乔治生日</span><span class="gd-todo">送乔治韭葱或炒蘑菇</span></div>
+          <div class="guide-day"><span class="gd-date">25日</span><span class="gd-star">⭐</span><span class="gd-todo">清仓秋季作物，准备过冬</span></div>
+          <div class="guide-day"><span class="gd-date">26日</span><span class="gd-todo">清理枯萎作物，翻地（冬天不长作物但可以提前翻）</span></div>
+          <div class="guide-day"><span class="gd-date">27日</span><span class="gd-star">👻万灵节</span><span class="gd-todo">参加万灵节，迷宫走到终点赢<strong>金南瓜</strong></span></div>
+          <div class="guide-day"><span class="gd-date">28日</span><span class="gd-star">⭐</span><span class="gd-todo">秋季最后一天！确认卖掉所有作物，准备冬季工具升级计划</span></div>
+        </div>
+
+        <div class="guide-month">
+          <div class="guide-month-title gmt-winter">❄️ 冬季 — 休整提升</div>
+          <div class="guide-day"><span class="gd-date">1日</span><span class="gd-star">🎂科罗布斯生日</span><span class="gd-todo">送科罗布斯虚空蛋/野山葵（下水道），<strong>升级锄头+水壶</strong>（冬天不需要）</span></div>
+          <div class="guide-day"><span class="gd-date">2日</span><span class="gd-star">⭐</span><span class="gd-todo">全力冲<strong>骷髅洞穴</strong>获取铱矿，做铱金洒水器</span></div>
+          <div class="guide-day"><span class="gd-date">3日</span><span class="gd-star">🎂莱纳斯生日</span><span class="gd-todo">送莱纳斯椰子或山药，骷髅洞穴继续</span></div>
+          <div class="guide-day"><span class="gd-date">4日</span><span class="gd-todo">采矿/钓鱼</span></div>
+          <div class="guide-day"><span class="gd-date">5日</span><span class="gd-todo">挖矿+升级工具（斧头优先，方便砍硬木）</span></div>
+          <div class="guide-day"><span class="gd-date">6日</span><span class="gd-todo">骷髅洞穴深挖</span></div>
+          <div class="guide-day"><span class="gd-date">7日</span><span class="gd-star">🎂卡洛琳生日</span><span class="gd-todo">送卡洛琳夏季亮片或鱼肉卷</span></div>
+          <div class="guide-day"><span class="gd-date">8日</span><span class="gd-star">🎣冰雪节</span><span class="gd-todo">参加冰雪节冰雕钓鱼比赛</span></div>
+          <div class="guide-day"><span class="gd-date">9日</span><span class="gd-star">⭐</span><span class="gd-todo">造<strong>冬季野种</strong>（采集7级），种下去赚采集经验</span></div>
+          <div class="guide-day"><span class="gd-date">10日</span><span class="gd-star">🎂塞巴斯蒂安生日</span><span class="gd-todo">送塞巴斯蒂安虚空蛋或生鱼片</span></div>
+          <div class="guide-day"><span class="gd-date">11日</span><span class="gd-todo">骷髅洞穴+工具升级</span></div>
+          <div class="guide-day"><span class="gd-date">12日</span><span class="gd-todo">日常（采矿/钓鱼/养动物）</span></div>
+          <div class="guide-day"><span class="gd-date">13日</span><span class="gd-todo">继续骷髅洞穴</span></div>
+          <div class="guide-day"><span class="gd-date">14日</span><span class="gd-star">🎂哈维生日</span><span class="gd-todo">送哈维咖啡或泡菜</span></div>
+          <div class="guide-day"><span class="gd-date">15日</span><span class="gd-event">🎪夜市开始</span><span class="gd-star">⭐</span><span class="gd-todo">夜市(15-17日)！海滩坐潜水艇钓稀有鱼，买珍奇种子</span></div>
+          <div class="guide-day"><span class="gd-date">16日</span><span class="gd-todo">夜市第二天，继续钓鱼+购物</span></div>
+          <div class="guide-day"><span class="gd-date">17日</span><span class="gd-star">🎂法师生日</span><span class="gd-todo">送法师虚空精华/太阳精华，夜市最后一天</span></div>
+          <div class="guide-day"><span class="gd-date">18日</span><span class="gd-todo">收冬季野种作物，继续骷髅洞穴</span></div>
+          <div class="guide-day"><span class="gd-date">19日</span><span class="gd-todo">日常</span></div>
+          <div class="guide-day"><span class="gd-date">20日</span><span class="gd-star">🎂艾芙琳生日</span><span class="gd-todo">送艾芙琳甜菜或郁金香</span></div>
+          <div class="guide-day"><span class="gd-date">21日</span><span class="gd-todo">采矿+钓鱼+养动物</span></div>
+          <div class="guide-day"><span class="gd-date">22日</span><span class="gd-todo">日常</span></div>
+          <div class="guide-day"><span class="gd-date">23日</span><span class="gd-star">🎂莉亚生日</span><span class="gd-todo">送莉亚沙拉或山羊奶酪</span></div>
+          <div class="guide-day"><span class="gd-date">24日</span><span class="gd-todo">日常</span></div>
+          <div class="guide-day"><span class="gd-date">25日</span><span class="gd-star">🎄冬日星盛宴</span><span class="gd-todo">参加盛宴，交换秘密圣诞礼物</span></div>
+          <div class="guide-day"><span class="gd-date">26日</span><span class="gd-star">🎂克林特生日</span><span class="gd-todo">送克林特紫水晶或绿宝石</span></div>
+          <div class="guide-day"><span class="gd-date">27日</span><span class="gd-todo">日常，工具应该升满了</span></div>
+          <div class="guide-day"><span class="gd-date">28日</span><span class="gd-star">⭐</span><span class="gd-todo">冬季最后一天！准备好春季种子（<strong>草莓！</strong>），所有工具升满，明年起飞</span></div>
+        </div>
+
+        <div class="tip-box" style="margin-top:16px">
+          <strong>💡 日程使用Tips：</strong>
+          <ul style="margin-left:16px">
+            <li>⭐标记为<strong>必须做</strong>的事项，优先级最高</li>
+            <li>每天早上看电视：<strong>天气预报</strong>(安排浇水)+<strong>算命</strong>(幸运日下矿)+<strong>食谱</strong>(学新菜)</li>
+            <li>每天至少和遇到的NPC<strong>对话</strong>一次（+20好感）</li>
+            <li>能量用完去<strong>温泉</strong>（夏3日后解锁）免费恢复</li>
+            <li>第二年+：已熟悉流程后，按自己节奏灵活调整</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作物大全 -->
+    <section class="section" id="sec-crops" style="display:none">
+      <div class="card">
+        <h2>🌽 作物大全 — 最佳种植推荐</h2>
+        <p>下面是各季节<strong>收益率最高</strong>的推荐作物（售价为基础品质）：</p>
+
+        <h3><span class="tag tag-spring">春</span> 春季推荐</h3>
+        <table>
+          <tr><th>作物</th><th>种子价</th><th>生长</th><th>售价</th><th>日收益</th><th>备注</th></tr>
+          <tr><td>🥔 土豆</td><td>50g</td><td>6天</td><td>80g</td><td>5.0g/天</td><td>有几率多收</td></tr>
+          <tr><td>🥬 甘蓝菜</td><td>70g</td><td>6天</td><td>110g</td><td>6.7g/天</td><td>快回本</td></tr>
+          <tr><td>🥦 花椰菜</td><td>80g</td><td>12天</td><td>175g</td><td>7.9g/天</td><td>可能变巨大</td></tr>
+          <tr><td>🍓 草莓</td><td>100g</td><td>8天/再4天</td><td>120g</td><td>20.8g/天</td><td>⭐复活节必买！</td></tr>
+          <tr><td>☕ 咖啡豆</td><td>2500g</td><td>10天/再2天</td><td>15g×4</td><td>-</td><td>春+夏持续产</td></tr>
+        </table>
+
+        <h3><span class="tag tag-summer">夏</span> 夏季推荐</h3>
+        <table>
+          <tr><th>作物</th><th>种子价</th><th>生长</th><th>售价</th><th>日收益</th><th>备注</th></tr>
+          <tr><td>🫐 蓝莓</td><td>80g</td><td>13天/再4天</td><td>50g×3</td><td>20.8g/天</td><td>⭐王牌作物</td></tr>
+          <tr><td>🍈 甜瓜</td><td>80g</td><td>12天</td><td>250g</td><td>14.2g/天</td><td>可能变巨大</td></tr>
+          <tr><td>🌶️ 辣椒</td><td>40g</td><td>5天/再3天</td><td>40g</td><td>10.8g/天</td><td>持续收获</td></tr>
+          <tr><td>⭐ 杨桃</td><td>400g</td><td>13天</td><td>750g</td><td>26.9g/天</td><td>沙漠商店买种子</td></tr>
+        </table>
+
+        <h3><span class="tag tag-fall">秋</span> 秋季推荐</h3>
+        <table>
+          <tr><th>作物</th><th>种子价</th><th>生长</th><th>售价</th><th>日收益</th><th>备注</th></tr>
+          <tr><td>🫐 蔓越莓</td><td>240g</td><td>7天/再5天</td><td>75g×2</td><td>18.9g/天</td><td>⭐秋季王牌</td></tr>
+          <tr><td>🎃 南瓜</td><td>100g</td><td>13天</td><td>320g</td><td>16.9g/天</td><td>可能变巨大</td></tr>
+          <tr><td>🍇 葡萄</td><td>60g</td><td>10天/再3天</td><td>80g</td><td>16.8g/天</td><td>棚架作物</td></tr>
+        </table>
+
+        <div class="tip-box">
+          <strong>💡 种植技巧：</strong>
+          <ul style="margin-left: 16px;">
+            <li>优先买<strong>草莓种子</strong>(复活节13日)、<strong>蓝莓种子</strong>(夏)、<strong>蔓越莓种子</strong>(秋)</li>
+            <li>用<strong>洒水器</strong>自动浇水，节省时间和体力</li>
+            <li>用<strong>肥料</strong>提高作物品质，高品质卖价更高</li>
+            <li><strong>温室</strong>（完成茶水间收集包后获得）可全年种植任意作物</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能职业 -->
+    <section class="section" id="sec-skills" style="display:none">
+      <div class="card">
+        <h2>⭐ 技能系统与职业选择</h2>
+        <p>游戏中有5项技能，每项10级。5级和10级各选一个<strong>职业</strong>（不可逆，但后期可在下水道雕像花10000g更改）。</p>
+
+        <h3>经验值表 (每级所需)</h3>
+        <table>
+          <tr><th>等级</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+          <tr><td>升级需</td><td>100</td><td>280</td><td>390</td><td>530</td><td>850</td><td>1150</td><td>1500</td><td>2100</td><td>3100</td><td>5000</td></tr>
+          <tr><td>累计</td><td>100</td><td>380</td><td>770</td><td>1300</td><td>2150</td><td>3300</td><td>4800</td><td>6900</td><td>10000</td><td>15000</td></tr>
+        </table>
+        <p style="font-size:.8em;color:var(--text2)">10级后还有"精通"系统，可在秘密森林的精通山洞继续提升。</p>
+
+        <h3>🌾 耕种 (Farming)</h3>
+        <p>收获作物和照顾动物获得经验。每级+1锄头/喷壶熟练度。</p>
+        <div class="profession-grid">
+          <div class="prof-card">
+            <div class="prof-name">🐄 畜牧人 (5级)</div>
+            <div class="prof-desc">畜产品价值+20%。适合养动物路线。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🌱 农耕人 (5级)</div>
+            <div class="prof-desc">农作物价值+10%。⭐推荐，后续转工匠流。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🐔 鸡舍大师 (10级-畜牧)</div>
+            <div class="prof-desc">更快与鸡舍动物交好，孵化时间减半。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🐑 牧羊人 (10级-畜牧)</div>
+            <div class="prof-desc">更快与畜棚动物交好，绵羊产毛变快。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🍷 工匠 (10级-农耕)</div>
+            <div class="prof-desc">⭐精工制品价值+40%（酒、奶酪等）。最强赚钱职业！</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🌿 农业学家 (10级-农耕)</div>
+            <div class="prof-desc">所有作物生长速度+10%。</div>
+          </div>
+        </div>
+
+        <h3>⛏️ 采矿 (Mining)</h3>
+        <p>敲碎岩石获得经验。每级+1镐熟练度。</p>
+        <div class="profession-grid">
+          <div class="prof-card">
+            <div class="prof-name">💎 矿工 (5级)</div>
+            <div class="prof-desc">每个金属矿脉+1块矿石。⭐推荐。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🔬 地质学家 (5级)</div>
+            <div class="prof-desc">宝石有50%几率成对出现。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">⚒️ 铁匠 (10级-矿工)</div>
+            <div class="prof-desc">金属棒价值+50%。⭐卖铱锭暴富。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">⛏️ 勘探者 (10级-矿工)</div>
+            <div class="prof-desc">找到煤的几率翻倍。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">💎 宝石专家 (10级-地质)</div>
+            <div class="prof-desc">宝石价值+30%。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🔍 挖掘者 (10级-地质)</div>
+            <div class="prof-desc">找到晶球的几率翻倍。</div>
+          </div>
+        </div>
+
+        <h3>🌿 采集 (Foraging)</h3>
+        <p>拾取野生物品和砍树获得经验。每级+1斧熟练度。</p>
+        <div class="profession-grid">
+          <div class="prof-card">
+            <div class="prof-name">🪓 护林人 (5级)</div>
+            <div class="prof-desc">伐木时木材掉落+25%。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🧺 收集者 (5级)</div>
+            <div class="prof-desc">采摘有20%几率双倍收获。⭐推荐。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🪵 伐木工人 (10级-护林)</div>
+            <div class="prof-desc">所有树有几率掉落硬木。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🍯 萃取者 (10级-护林)</div>
+            <div class="prof-desc">树脂产品价值+25%。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🌿 植物学家 (10级-收集)</div>
+            <div class="prof-desc">⭐采集物品总是铱星品质！超强。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🗺️ 追踪者 (10级-收集)</div>
+            <div class="prof-desc">显示当前场景可采集物品位置。</div>
+          </div>
+        </div>
+
+        <h3>🎣 钓鱼 (Fishing)</h3>
+        <p>成功钓鱼或用蟹笼获得经验。每级+1鱼竿熟练度。</p>
+        <div class="profession-grid">
+          <div class="prof-card">
+            <div class="prof-name">🐟 渔夫 (5级)</div>
+            <div class="prof-desc">鱼价值+25%。⭐推荐。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🦀 捕猎者 (5级)</div>
+            <div class="prof-desc">蟹笼无需鱼饵。蟹笼产物价值+25%。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🎣 垂钓者 (10级-渔夫)</div>
+            <div class="prof-desc">鱼价值+50%（覆盖渔夫，总计+50%）。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🏴‍☠️ 海盗 (10级-渔夫)</div>
+            <div class="prof-desc">钓鱼宝箱出现几率翻倍。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🌊 水手 (10级-捕猎)</div>
+            <div class="prof-desc">蟹笼不再产生垃圾。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">💰 诱饵大师 (10级-捕猎)</div>
+            <div class="prof-desc">蟹笼不再需要鱼饵。</div>
+          </div>
+        </div>
+
+        <h3>⚔️ 战斗 (Combat)</h3>
+        <p>击杀怪物获得经验。每级+5生命值上限。</p>
+        <div class="profession-grid">
+          <div class="prof-card">
+            <div class="prof-name">💪 战士 (5级)</div>
+            <div class="prof-desc">攻击+10%，HP+15。⭐推荐。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🔍 侦察员 (5级)</div>
+            <div class="prof-desc">暴击几率+50%。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">😡 野蛮人 (10级-战士)</div>
+            <div class="prof-desc">攻击+15%（总计+25%）。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🛡️ 防御者 (10级-战士)</div>
+            <div class="prof-desc">HP+25。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">🏹 特技者 (10级-侦察)</div>
+            <div class="prof-desc">技能冷却减半。</div>
+          </div>
+          <div class="prof-card">
+            <div class="prof-name">💀 亡命徒 (10级-侦察)</div>
+            <div class="prof-desc">暴击必杀。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 钓鱼攻略 -->
+    <section class="section" id="sec-fishing" style="display:none">
+      <div class="card">
+        <h2>🎣 钓鱼完全攻略</h2>
+        <p>钓鱼是前期重要收入来源！握住左键抛竿，等鱼咬钩（感叹号+音效），点击进入小游戏：控制绿条罩住鱼，进度条满即成功。</p>
+
+        <h3>🎣 鱼竿一览</h3>
+        <table>
+          <tr><th>鱼竿</th><th>价格</th><th>特点</th><th>获取条件</th></tr>
+          <tr><td>🎋 训练用鱼竿</td><td>25g</td><td>只能钓基础鱼，绿条=5级大小，新手神器</td><td>威利鱼店</td></tr>
+          <tr><td>🎋 竹鱼竿</td><td>500g</td><td>基础鱼竿</td><td>威利鱼店 / 任务赠送</td></tr>
+          <tr><td>🎣 玻璃纤维鱼竿</td><td>1800g</td><td>可使用鱼饵</td><td>钓鱼2级后购买</td></tr>
+          <tr><td>🎣 铱金鱼竿</td><td>7500g</td><td>可使用鱼饵+1个渔具</td><td>钓鱼6级后购买</td></tr>
+          <tr><td>🎣 高级铱金鱼竿</td><td>-</td><td>可使用鱼饵+2个渔具 ⭐最强</td><td>精通山洞获取</td></tr>
+        </table>
+
+        <h3>🐟 传说鱼类 (每季一条，只能钓一次)</h3>
+        <table>
+          <tr><th>鱼名</th><th>季节</th><th>位置</th><th>难度</th></tr>
+          <tr><td>🐟 绯红鱼</td><td><span class="tag tag-summer">夏</span></td><td>海滩东侧码头（钓鱼区5）</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>🐟 鮟鱇鱼</td><td><span class="tag tag-fall">秋</span></td><td>鹈鹕镇河流（Joja超市北侧桥）</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>🐟 冰柱鱼</td><td><span class="tag tag-winter">冬</span></td><td>煤矿森林箭头岛南端</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>🐟 变种鲤鱼</td><td>全年</td><td>下水道</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>🐟 冰川鱼</td><td><span class="tag tag-winter">冬</span></td><td>煤矿森林箭头岛最南端（钓鱼区5）</td><td>⭐⭐⭐⭐⭐</td></tr>
+        </table>
+
+        <h3>🛠️ 推荐渔具</h3>
+        <table>
+          <tr><th>渔具</th><th>效果</th></tr>
+          <tr><td>🪤 陷阱浮标</td><td>鱼逃跑时进度条下降速度-66%。⭐新手首选！</td></tr>
+          <tr><td>🍾 软木塞浮标</td><td>绿条尺寸增大（更容易兜住鱼）</td></tr>
+          <tr><td>⭐ 优质浮标</td><td>提高鱼的基础品质一级</td></tr>
+          <tr><td>💰 寻宝者</td><td>增加宝箱出现几率，且鱼不会逃跑（收集宝箱时）</td></tr>
+        </table>
+
+        <div class="tip-box">
+          <strong>💡 钓鱼小技巧：</strong>
+          <ul style="margin-left: 16px;">
+            <li>新手期用<strong>训练用鱼竿</strong>练手，非常简单</li>
+            <li>朝<strong>水中有气泡</strong>的地方抛竿，咬钩速度×4倍</li>
+            <li>尽量往离岸<strong>远处</strong>抛竿，钓鱼区等级更高=鱼品质更好</li>
+            <li>吃<strong>海泡布丁</strong>(+4钓鱼)或<strong>鳟鱼汤</strong>(+1钓鱼)临时提升等级</li>
+            <li>冬季去<strong>夜市</strong>(15-17日)坐潜水艇钓稀有鱼</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 采矿战斗 -->
+    <section class="section" id="sec-mining" style="display:none">
+      <div class="card">
+        <h2>⛏️ 采矿与战斗攻略</h2>
+
+        <h3>⛏️ 矿井 (共120层)</h3>
+        <p>矿井位于深山北侧，每5层一个电梯存档点。目标是下到<strong>120层</strong>获得<strong>头骨钥匙</strong>。</p>
+
+        <table>
+          <tr><th>层段</th><th>主题</th><th>主要矿物</th><th>主要怪物</th></tr>
+          <tr><td>1-39</td><td>棕色土矿</td><td>铜矿、煤</td><td>绿史莱姆、掘地虫、岩石蟹</td></tr>
+          <tr><td>40-79</td><td>冰层</td><td>铁矿、煤、晶球</td><td>蓝史莱姆、沙尘精灵(掉煤)、蝙蝠</td></tr>
+          <tr><td>80-119</td><td>岩浆层</td><td>金矿、煤</td><td>红史莱姆、暗影狂徒、骷髅</td></tr>
+          <tr><td>120</td><td>⭐终点</td><td>—</td><td>获得头骨钥匙</td></tr>
+        </table>
+
+        <h3>💀 骷髅洞穴 (沙漠，无限层)</h3>
+        <p>拿到头骨钥匙后，去沙漠矿井解锁。目标：尽可能深挖获取<strong>铱矿</strong>。没有电梯！</p>
+        <div class="tip-box">
+          <strong>💡 骷髅洞穴生存指南：</strong>
+          <ul style="margin-left: 16px;">
+            <li>带足<strong>楼梯</strong>(99石头=1楼梯)，遇到困难层直接跳过</li>
+            <li>带<strong>炸弹</strong>(樱桃炸弹→炸弹→超级炸弹)，炸矿效率远胜镐</li>
+            <li>带<strong>补血食物</strong>(奶酪最好，金/铱星奶酪回血超多)</li>
+            <li>在<strong>幸运日</strong>（电视看占卜）下矿，铱矿出现率更高</li>
+            <li>武器推荐：<strong>银河剑</strong>（用五彩碎片在沙漠三柱处获取）</li>
+          </ul>
+        </div>
+
+        <h3>⚔️ 武器类型</h3>
+        <table>
+          <tr><th>类型</th><th>特点</th></tr>
+          <tr><td>🗡️ 剑</td><td>平衡，攻击范围大，可格挡。⭐主流选择</td></tr>
+          <tr><td>🔨 锤</td><td>伤害高，可范围击退但速度慢，右键蓄力可特殊技能</td></tr>
+          <tr><td>🔪 匕首</td><td>攻速极快，右键可快速连刺，但范围小</td></tr>
+          <tr><td>🏹 弹弓</td><td>远程攻击，用石头或爆弹做弹药</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 村民关系 -->
+    <section class="section" id="sec-villagers" style="display:none">
+      <div class="card">
+        <h2>💬 村民关系攻略</h2>
+        <p>鹈鹕镇有30多位居民。通过<strong>交谈、送礼、完成任务</strong>提升好感（❤）。好感10❤可结婚（12位单身NPC）。</p>
+
+        <h3>💝 通用好感礼物</h3>
+        <table>
+          <tr><th>喜爱</th><th>喜欢</th><th>不喜欢</th></tr>
+          <tr><td>五彩碎片、兔子的脚</td><td>大部分烹饪、花、宝石</td><td>石头、木材、鱼饵</td></tr>
+          <tr><td>珍珠、金色的南瓜</td><td>工匠物品、蔬菜水果</td><td>粘土、树液</td></tr>
+        </table>
+        <p style="font-size:.85em;color:var(--text2)">⭐特别注意：除了少数人，大部分NPC讨厌<strong>生鱼、虫肉、电池</strong>。</p>
+
+        <h3>💒 12位可婚NPC</h3>
+        <table>
+          <tr><th>名称</th><th>性别</th><th>最佳礼物</th><th>住址</th></tr>
+          <tr><td>💃 阿比盖尔</td><td>女</td><td>紫水晶、南瓜、黑莓脆皮饼</td><td>皮埃尔杂货店</td></tr>
+          <tr><td>🖊️ 艾利欧特</td><td>男</td><td>蟹黄糕、鸭毛、石榴</td><td>海滩小屋</td></tr>
+          <tr><td>🎨 莉亚</td><td>女</td><td>沙拉、山羊奶酪、松露</td><td>煤矿森林小屋</td></tr>
+          <tr><td>⚽ 亚历克斯</td><td>男</td><td>完美早餐、鲑鱼晚餐</td><td>乔治和艾芙琳家</td></tr>
+          <tr><td>🏥 哈维</td><td>男</td><td>咖啡、泡菜、松露油</td><td>诊所</td></tr>
+          <tr><td>🤖 塞巴斯蒂安</td><td>男</td><td>虚空蛋、生鱼片、南瓜汤</td><td>深山(罗宾家地下室)</td></tr>
+          <tr><td>🌸 海莉</td><td>女</td><td>椰子、向日葵、水果沙拉</td><td>柳巷2号</td></tr>
+          <tr><td>📸 潘妮</td><td>女</td><td>绿宝石、虞美人、甜瓜</td><td>拖车(潘姆家)</td></tr>
+          <tr><td>🏈 山姆</td><td>男</td><td>仙人掌果子、比萨、枫糖棒</td><td>柳巷1号</td></tr>
+          <tr><td>🔬 玛鲁</td><td>女</td><td>电池、草莓、钻石</td><td>深山(罗宾家)</td></tr>
+          <tr><td>🍺 谢恩</td><td>男</td><td>啤酒、爆辣椒、披萨</td><td>玛妮牧场</td></tr>
+          <tr><td>💎 艾米丽</td><td>女</td><td>紫水晶、绿宝石、羊毛</td><td>柳巷2号(海莉家)</td></tr>
+        </table>
+
+        <div class="tip-box">
+          <strong>💡 好感度速成技巧：</strong>
+          <ul style="margin-left: 16px;">
+            <li>每周可以送<strong>2次礼</strong>，生日送礼效果×8倍！务必记生日</li>
+            <li>每天<strong>对话</strong>一次+20好感（不对话每天-2）</li>
+            <li>花舞节邀请舞伴+1❤好感</li>
+            <li>完成布告栏任务+150好感</li>
+            <li>电影院（解锁后）可邀请NPC看电影</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 赚钱秘籍 -->
+    <section class="section" id="sec-money" style="display:none">
+      <div class="card">
+        <h2>💰 赚钱秘籍 — 从零到百万</h2>
+
+        <h3>📊 各阶段赚钱策略</h3>
+
+        <h4>🌱 前期 (春1-夏)</h4>
+        <ul style="margin-left: 20px;">
+          <li><strong>钓鱼</strong>是前期最赚钱方式！山间湖泊钓大嘴鲈鱼，雨天河流钓鲶鱼</li>
+          <li>复活节买<strong>草莓种子</strong>，种下去持续收获</li>
+          <li>采集野果野菜全部卖掉（初期别囤）</li>
+          <li>攒钱买<strong>24格背包</strong>(2000g)，然后升级工具</li>
+        </ul>
+
+        <h4>📈 中期 (夏-秋)</h4>
+        <ul style="margin-left: 20px;">
+          <li>大面积种植蓝莓(夏)/蔓越莓(秋)，用<strong>优质洒水器</strong>自动化</li>
+          <li>建<strong>小桶(Keg)</strong>→把水果酿成酒，价格×3</li>
+          <li>养鸡→做<strong>蛋黄酱</strong>，养牛→做<strong>奶酪</strong>（工匠职业+40%）</li>
+          <li>修好<strong>温室</strong>（茶水间收集包）→种杨桃/上古水果</li>
+        </ul>
+
+        <h4>🚀 后期 (冬+)</h4>
+        <ul style="margin-left: 20px;">
+          <li><strong>上古水果酿酒流</strong>：温室+姜岛全种上古水果→小桶酿酒→杨桃酒2310g/瓶(工匠)</li>
+          <li><strong>松露农场</strong>：养大量猪→野外捡松露→松露油(1491g)</li>
+          <li><strong>铱矿致富</strong>：骷髅洞穴深挖→铁匠职业→卖铱锭</li>
+          <li><strong>鱼子酱</strong>：养鲟鱼→鱼子→腌制→鱼子酱(500g+)</li>
+        </ul>
+
+        <h3>🏆 最高利润产物排名 (工匠职业)</h3>
+        <table>
+          <tr><th>产品</th><th>原料</th><th>售价</th><th>设备</th></tr>
+          <tr><td>🍷 杨桃酒(铱星)</td><td>铱星杨桃</td><td>6300g</td><td>小桶→酒窖木桶</td></tr>
+          <tr><td>🍷 上古水果酒</td><td>上古水果</td><td>2310g</td><td>小桶</td></tr>
+          <tr><td>🍷 杨桃酒(普通)</td><td>杨桃</td><td>3150g</td><td>小桶</td></tr>
+          <tr><td>🧀 山羊奶酪(铱星)</td><td>大型山羊奶</td><td>1120g</td><td>压酪机→酒窖木桶</td></tr>
+          <tr><td>🛢️ 松露油</td><td>松露</td><td>1491g</td><td>产油机</td></tr>
+          <tr><td>🧶 布料</td><td>羊毛</td><td>658g</td><td>织布机</td></tr>
+        </table>
+
+        <div class="tip-box">
+          <strong>💡 终极赚钱秘籍：</strong> 温室+姜岛全部种<strong>上古水果</strong>（一次种植永久收获）→ 小屋装满<strong>小桶</strong>酿酒。一周收一次酒，轻松百万金币！
+        </div>
+      </div>
+    </section>
+
+    <!-- Steam特性 -->
+    <section class="section" id="sec-steam" style="display:none">
+      <div class="card">
+        <h2>🎮 Steam版专属特性</h2>
+
+        <h3>🏆 Steam成就 (共49个)</h3>
+        <p>Steam版有完整的成就系统，亮点成就：</p>
+        <table>
+          <tr><th>成就</th><th>条件</th><th>稀有度</th></tr>
+          <tr><td>🌿 新手</td><td>赚到15000g</td><td>常见</td></tr>
+          <tr><td>👨‍👩‍👧‍👦 人气王</td><td>与10人达到10❤好感</td><td>稀有</td></tr>
+          <tr><td>🍳 美食家</td><td>烹饪所有菜谱</td><td>稀有</td></tr>
+          <tr><td>📦 全部收集</td><td>完成博物馆全部收集</td><td>稀有</td></tr>
+          <tr><td>🎣 钓鱼大师</td><td>钓到所有鱼</td><td>稀有</td></tr>
+          <tr><td>⭐ 草原之王</td><td>通关"草原之王之旅"(酒吧街机)</td><td>极稀有</td></tr>
+          <tr><td>🏆 完美通关</td><td>达到100%完美度</td><td>极稀有</td></tr>
+        </table>
+
+        <h3>☁️ Steam云存档</h3>
+        <p>自动同步存档到Steam云，换电脑也能继续玩。存档路径：<code>%APPDATA%/StardewValley/Saves/</code></p>
+
+        <h3>🔧 Steam创意工坊</h3>
+        <p>Steam版支持Mod！推荐几个必备Mod：</p>
+        <table>
+          <tr><th>Mod</th><th>功能</th></tr>
+          <tr><td>SMAPI</td><td>Mod加载器（必须装）</td></tr>
+          <tr><td>UI Info Suite 2</td><td>显示作物信息、范围、NPC位置等</td></tr>
+          <tr><td>Lookup Anything</td><td>按F1查看任何物品/人物详细信息</td></tr>
+          <tr><td>NPC Map Locations</td><td>地图上实时显示NPC位置</td></tr>
+          <tr><td>Automate</td><td>自动从箱子取材料加工，超方便</td></tr>
+          <tr><td>Chests Anywhere</td><td>随时随地打开所有箱子</td></tr>
+        </table>
+
+        <h3>👥 在线联机</h3>
+        <p>Steam版支持最多<strong>8人</strong>在线合作！通过Steam好友列表直接邀请，支持<strong>远程同乐</strong>（Remote Play Together）。</p>
+
+        <h3>🖥️ Steam Deck</h3>
+        <p>完美兼容Steam Deck，随时随地种田。已通过Steam Deck验证，手柄操作优化极佳。</p>
+
+        <div class="tip-box">
+          <strong>💡 备份存档建议：</strong> 虽然Steam有云存档，但建议定期手动备份存档文件夹。Mod更新可能导致不兼容，重要存档务必多备份！
+        </div>
+      </div>
+    </section>
+
+    <!-- 无搜索结果 -->
+    <div class="no-result" id="noResult" style="display:none">
+      <p style="font-size:3em">🔍</p>
+      <p>没有找到相关内容</p>
+      <p style="font-size:.85em;color:var(--text2)">试试其他关键词，如"草莓"、"钓鱼"、"杨桃"等</p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ===== 导航切换 =====
+function navigate(sectionId) {
+  // 隐藏所有 section
+  document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+  document.getElementById('noResult').style.display = 'none';
+  // 显示目标
+  const target = document.getElementById('sec-' + sectionId);
+  if (target) target.style.display = 'block';
+  // 更新 active 导航
+  document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+  const link = document.querySelector(`.sidebar nav a[href="#${sectionId}"]`);
+  if (link) link.classList.add('active');
+  // 手机端关闭侧栏
+  document.getElementById('sidebar').classList.remove('open');
+  // 滚动到顶部
+  document.getElementById('mainContent').scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== 响应侧栏 =====
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+// 点击内容区关闭侧栏
+document.getElementById('mainContent').addEventListener('click', function(e) {
+  if (window.innerWidth <= 768) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+});
+
+// ===== 主题切换 =====
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  if (html.getAttribute('data-theme') === 'dark') {
+    html.removeAttribute('data-theme');
+    btn.textContent = '🌙 夜间';
+    localStorage.setItem('sv-theme', 'light');
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    btn.textContent = '☀️ 日间';
+    localStorage.setItem('sv-theme', 'dark');
+  }
+}
+// 加载主题
+(function() {
+  if (localStorage.getItem('sv-theme') === 'dark' ||
+      (!localStorage.getItem('sv-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeBtn').textContent = '☀️ 日间';
+  }
+})();
+
+// ===== 搜索功能 =====
+function doSearch() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!query) {
+    // 清空搜索，恢复默认显示
+    document.querySelectorAll('.section').forEach(s => {
+      s.style.display = 'none';
+      removeHighlights(s);
+    });
+    document.getElementById('noResult').style.display = 'none';
+    document.getElementById('sec-overview').style.display = 'block';
+    return;
+  }
+
+  let foundAny = false;
+  document.querySelectorAll('.section').forEach(section => {
+    removeHighlights(section);
+    const text = section.textContent.toLowerCase();
+    const id = section.id;
+    if (text.includes(query)) {
+      section.style.display = 'block';
+      foundAny = true;
+      highlightText(section, query);
+    } else {
+      section.style.display = 'none';
+    }
+  });
+
+  document.getElementById('noResult').style.display = foundAny ? 'none' : 'block';
+  // 更新导航
+  document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+}
+
+function highlightText(section, query) {
+  const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT, null, false);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    if (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE') return;
+    const text = node.textContent.toLowerCase();
+    const idx = text.indexOf(query);
+    if (idx === -1) return;
+    // 简单高亮——替换整个文本节点的父元素的innerHTML
+    // 为提高兼容性，用span包裹方式
+    const orig = node.textContent;
+    const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+    if (regex.test(orig)) {
+      const span = document.createElement('span');
+      span.innerHTML = orig.replace(regex, '<span class="highlight">$1</span>');
+      node.parentNode.replaceChild(span, node);
+      // 合并相邻文本节点影响不大
+    }
+  });
+}
+
+function removeHighlights(section) {
+  section.querySelectorAll('.highlight').forEach(el => {
+    const parent = el.parentNode;
+    if (parent) {
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    }
+  });
+}
+
+function escapeRegExp(string) {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// 回车搜索
+document.getElementById('searchInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') doSearch();
+});
+
+// ===== 初始化：显示概况 =====
+navigate('overview');
+
+// ===== 键盘导航 =====
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('searchInput').value = '';
+    doSearch();
+    navigate('overview');
+  }
+});
+</script>
+
+</body>
+</html>

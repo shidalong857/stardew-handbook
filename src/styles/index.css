@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #fdf6e3;
+  color: #3e3626;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background-color: #1a1510;
+  color: #e0d8c8;
+}
+
+.highlight {
+  background-color: #ffeb3b;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.dark .highlight {
+  background-color: #5a4a00;
+  color: #fff;
+}
+
+.card-shadow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dark .card-shadow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.module-card {
+  transition: all 0.2s ease;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.dark .module-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+th, td {
+  padding: 8px 12px;
+  border: 1px solid #d4c5a0;
+  text-align: left;
+}
+
+th {
+  background-color: #6b8e3a;
+  color: #fff;
+  font-weight: bold;
+}
+
+tr:nth-child(even) td {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.dark th, .dark td {
+  border-color: #4a3d28;
+}
+
+.dark tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.03);
+}
